@@ -15,14 +15,14 @@ def index():
 def weather():
     city = request.form.get("city", "").strip()
     if not city:
-        return render_template("index.html)", error="Enter city name")
+        return render_template("index.html", error="Enter city name")
     try:
         url = f"https://geocoding-api.open-meteo.com/v1/search?name={quote(city)}&count=1"
         places = fetch(url).get("results", [])
         if not places :
             return render_template ("index.html", error="City not found")
         place = places[0]
-        lat, lon = place["latitude"], place["logitude"]
+        lat, lon = place["latitude"], place["longitude"]
 
         url = f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current_weather=true"
         weather = fetch(url)["current_weather"]
@@ -30,7 +30,7 @@ def weather():
         data = {
             "location": place['name'],
             "country_code": place.get("country_code", "N/A"),
-            "temp": str(weather["temperature"]+ "Celcius")
+            "temp": str(weather["temperature"]+ "°C")
         }
         return render_template("index.html", data=data)
     except Exception as e:
