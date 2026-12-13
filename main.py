@@ -30,7 +30,7 @@ def weather():
         data = {
             "location": place['name'],
             "country_code": place.get("country_code", "N/A"),
-            "temp": str(weather["temperature"]+ "°C")
+            "temp": str(weather["temperature"]) + " °C"
         }
         return render_template("index.html", data=data)
     except Exception as e:
